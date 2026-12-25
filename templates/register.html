@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Open an account{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-aside"><div class="eyebrow">START YOUR JOURNEY</div><h1>Banking begins<br><span>with you.</span></h1><p>Create your Melkol Bank simulator account in a few simple steps. Your unique account number is generated automatically.</p><div class="aside-note">✦ Your account. Your dashboard. Your control.</div></div>
+<div class="form-card"><div class="form-heading"><div class="eyebrow">NEW CUSTOMER</div><h2>Create account</h2><p>Enter your details to get started.</p></div>
+<form method="post" class="form-grid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="full">Full name<input name="full_name" required maxlength="100" autocomplete="name" placeholder="e.g. Biruk Ayele"></label>
+<label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Phone number<input name="phone" required maxlength="25" autocomplete="tel" placeholder="+251 9..."></label>
+<label>Password<input type="password" name="password" required minlength="10" autocomplete="new-password" placeholder="At least 10 characters"></label>
+<label>Confirm password<input type="password" name="confirm_password" required autocomplete="new-password" placeholder="Repeat password"></label>
+<div class="form-divider full">ATM SECURITY PIN <span>4 digits</span></div>
+<label>Choose PIN<input type="password" name="pin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••"></label>
+<label>Confirm PIN<input type="password" name="confirm_pin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••"></label>
+<button class="btn btn-primary full" type="submit">Create my account <span>↗</span></button></form>
+<p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></div></section>
+{% endblock %}

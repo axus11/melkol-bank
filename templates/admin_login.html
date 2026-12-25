@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Owner access{% endblock %}
+{% block content %}
+<section class="center-layout">
+  <div class="form-card atm-card admin-login-card">
+    <div class="atm-icon">◆</div>
+    <div class="eyebrow">RESTRICTED AREA</div>
+    <h2>Bank administration</h2>
+    <p>Owner sign-in only. Customer credentials do not work here.</p>
+    <form method="post" class="form-grid single">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Administrator email<input type="email" name="email" placeholder="owner@birukbank.local" autocomplete="username" required></label>
+      <label>Administrator password<input type="password" name="password" placeholder="Enter admin password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary" type="submit">Access administration ↗</button>
+    </form>
+    <p class="form-foot">This portal is separate from customer banking.</p>
+  </div>
+</section>
+{% endblock %}

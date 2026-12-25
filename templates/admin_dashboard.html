@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Bank administration{% endblock %}
+{% block content %}
+<div class="admin-head">
+  <div><div class="eyebrow">OWNER CONTROL CENTER</div><h1>Bank <span>administration.</span></h1><p>Monitor simulated banking activity and manage customer access.</p></div>
+  <div class="admin-owner-tag"><span class="status-dot">●</span> OWNER SESSION</div>
+</div>
+<section class="admin-stats">
+  <article class="admin-stat"><small>TOTAL CUSTOMERS</small><strong>{{ total_customers }}</strong><span>{{ active_customers }} active · {{ suspended_customers }} suspended</span></article>
+  <article class="admin-stat"><small>DEPOSITED (SIMULATED)</small><strong>ETB {{ "{:,.2f}".format(total_deposits) }}</strong><span>Recorded deposits</span></article>
+  <article class="admin-stat"><small>WITHDRAWN (SIMULATED)</small><strong>ETB {{ "{:,.2f}".format(total_withdrawals) }}</strong><span>Recorded withdrawals</span></article>
+  <article class="admin-stat"><small>TRANSACTION COUNT</small><strong>{{ total_transactions }}</strong><span>All customer transactions</span></article>
+</section>
+<section class="admin-total-card"><div><div class="eyebrow">CUSTOMER ACCOUNT BALANCES</div><h2>ETB {{ "{:,.2f}".format(total_balance) }}</h2><p>Combined displayed balances across all customer accounts. This is simulated ledger data, not real bank reserves.</p></div><div class="admin-total-mark">BB</div></section>
+<section class="section-block admin-section">
+  <div class="section-heading"><div><div class="eyebrow">CUSTOMER DIRECTORY</div><h2>Account management</h2></div><span class="admin-count">Latest {{ customers|length }} accounts · max 100 shown</span></div>
+  <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Customer</th><th>Account number</th><th>Balance</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for customer in customers %}<tr><td><strong>{{ customer.full_name }}</strong><small>{{ customer.email }} · {{ customer.phone }}</small></td><td class="mono">{{ customer.account_number }}</td><td>ETB {{ "{:,.2f}".format(customer.balance) }}</td><td>{{ customer.created_at.strftime("%d %b %Y") }}</td><td><span class="admin-status {{ 'active' if customer.is_active else 'suspended' }}">{{ 'ACTIVE' if customer.is_active else 'SUSPENDED' }}</span></td><td><form method="post" action="{{ url_for('admin_customer_status', user_id=customer.id) }}" onsubmit="return confirm('Change access status for {{ customer.full_name|e }}?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="admin-action {{ 'danger' if customer.is_active else 'restore' }}" type="submit">{{ 'Suspend' if customer.is_active else 'Reactivate' }}</button></form></td></tr>
+  {% else %}<tr><td colspan="6" class="empty-state">No customer accounts have been registered yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="section-block admin-section"><div class="section-heading"><div><div class="eyebrow">LIVE LEDGER</div><h2>Recent transactions</h2></div></div>
+  {% if transactions %}<div class="transaction-list">{% for tx in transactions %}<div class="transaction-row"><div class="tx-icon">{{ "＋" if tx.transaction_type in ["DEPOSIT","TRANSFER IN"] else "↗" }}</div><div class="tx-info"><strong>{{ tx.transaction_type }} · {{ tx.user.full_name }}</strong><small>{{ tx.reference }} · {{ tx.description }} · {{ tx.created_at.strftime("%d %b %Y, %I:%M %p") }}</small></div><strong class="tx-amount {{ 'positive' if tx.transaction_type in ['DEPOSIT','TRANSFER IN'] else '' }}">ETB {{ "{:,.2f}".format(tx.amount) }}</strong></div>{% endfor %}</div>{% else %}<div class="empty-state">No transactions recorded yet.</div>{% endif %}
+</section>
+<div class="admin-disclaimer">Melkol Bank is an educational simulator. Admin statistics reflect simulated records only; they do not represent real deposits, reserves, or financial transactions.</div>
+{% endblock %}

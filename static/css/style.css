@@ -1,0 +1,544 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+/* VAULT — private-bank interface. Ink-green ground, brass edge, ivory type, ledger-paper rules. */
+:root{
+  --bg:#061d1a;--panel:#0a2723;--panel2:#0f3430;--raise:#14423c;
+  --line:rgba(244,238,225,.11);--line2:rgba(244,238,225,.2);
+  --text:#f4eee1;--muted:#9bb4ac;--faint:#6d8a82;
+  --brass:#e3b868;--brass2:#f6dba6;--brass3:#a9803a;
+  --green:#7fe3b5;--red:#ff9080;--cyan:var(--brass);--cyan2:var(--brass2);
+  --serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background:
+   radial-gradient(900px 520px at 85% -5%,#14574d66,transparent 70%),
+   radial-gradient(700px 500px at -10% 90%,#0e3d4a55,transparent 70%),
+   repeating-linear-gradient(0deg,transparent 0 35px,rgba(244,238,225,.028) 35px 36px),
+   var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--brass);color:#2a1d05}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+h1,h2,p{margin-top:0}
+h1,h2{font-family:var(--serif);font-weight:400;font-variation-settings:'opsz' 144}
+a{transition:color .2s}
+.container{width:min(1180px,calc(100% - 56px));margin:auto}
+.ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(120px);opacity:.14;pointer-events:none}
+.ambient-one{background:var(--brass);top:25%;left:-260px}.ambient-two{background:#18a58f;right:-260px;bottom:0}
+
+/* NAV */
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;
+  border-bottom:1px solid var(--line);background:rgba(6,29,26,.78);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font:600 21px var(--serif);letter-spacing:.2px}
+.brand-mark{height:38px;width:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#2a1d05;
+  background:conic-gradient(from 210deg,var(--brass3),var(--brass2),var(--brass),var(--brass3),var(--brass2),var(--brass3));box-shadow:0 0 0 3px #e3b86822,0 6px 20px #e3b86833}
+.brand-light{color:var(--brass);font-style:italic;margin-left:2px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a,.nav-logout{position:relative;color:#c3d4ce;text-decoration:none;font:500 14px var(--sans);background:none;border:0;cursor:pointer;padding:6px 0}
+.nav-links a:not(.nav-cta)::after,.nav-logout::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover,.nav-logout:hover{color:var(--brass2)}
+.nav-links a:not(.nav-cta):hover::after,.nav-logout:hover::after{transform:scaleX(1)}
+.nav-cta{border:1px solid var(--brass3);padding:10px 20px!important;border-radius:999px;color:var(--brass2)!important;transition:background .25s,box-shadow .25s}
+.nav-cta:hover{background:#e3b8681a;box-shadow:0 0 28px #e3b86826}
+.inline-form{display:inline}
+.main-content{min-height:calc(100vh - 152px);position:relative;z-index:1}
+
+/* HERO */
+.hero{min-height:640px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:70px 0 60px}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 13px var(--sans);color:var(--brass);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--brass)}
+.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:0;box-shadow:0 0 14px var(--green);animation:ping 2.4s infinite}
+h1{font-size:clamp(46px,6.4vw,88px);line-height:.98;letter-spacing:-.035em;margin-bottom:26px;font-weight:300}
+h1 span{font-style:italic;font-weight:400;color:var(--brass2);display:inline-block}
+.hero-sub,.auth-aside p{max-width:50ch;color:var(--muted);font-size:17px;line-height:1.7}
+.hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:15px 28px;border-radius:999px;text-decoration:none;font:600 14px var(--sans);border:1px solid transparent;cursor:pointer;overflow:hidden;transition:transform .25s var(--ease),box-shadow .3s,border-color .2s,color .2s}
+.btn-primary{color:#2a1d05;background:linear-gradient(115deg,var(--brass3),var(--brass) 30%,var(--brass2) 55%,var(--brass) 75%,var(--brass3));background-size:220% 100%;background-position:0 0;box-shadow:0 10px 30px #e3b86833,inset 0 1px #fff6;transition:background-position .6s var(--ease),transform .25s var(--ease),box-shadow .3s}
+.btn-primary:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 40px #e3b8684d,inset 0 1px #fff6}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:#ffffff05}
+.btn-ghost:hover{border-color:var(--brass);color:var(--brass2);transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.trust-line{font-size:13px;color:var(--faint);margin-top:38px}
+.trust-line span{color:var(--brass);margin-right:8px}
+
+/* HERO CARD — engraved guilloché brass-edged card (the signature moment) */
+.hero-visual{height:430px;position:relative;display:grid;place-items:center;perspective:1200px}
+.orbit{position:absolute;border:1px solid #e3b86826;border-radius:50%;transform:rotate(-20deg)}
+.orbit-a{width:480px;height:240px;animation:spin 60s linear infinite}
+.orbit-b{width:400px;height:330px;transform:rotate(48deg);border-style:dashed;border-color:#e3b8681a;animation:spin 80s linear infinite reverse}
+.bank-card{position:relative;z-index:1;width:min(410px,92%);height:250px;border-radius:22px;padding:28px;overflow:hidden;transform:rotate(-6deg);
+  background:
+   repeating-radial-gradient(circle at 80% 20%,transparent 0 5px,#e3b86814 5px 6px),
+   repeating-radial-gradient(circle at 20% 90%,transparent 0 7px,#7fe3b510 7px 8px),
+   linear-gradient(135deg,#17594f,#0b2f2a 55%,#0f423b);
+  border:1px solid #e3b86866;box-shadow:0 40px 90px #000a,0 0 0 6px #e3b8680d,inset 0 1px #fff3,inset 0 0 60px #0006;
+  animation:cardIn 1.1s var(--ease) both,float 8s ease-in-out 1.1s infinite;transition:box-shadow .5s}
+.bank-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#f6dba629 50%,transparent 62%);background-size:260% 100%;animation:sheen 7s ease-in-out 1.6s infinite}
+.hero-visual:hover .bank-card{box-shadow:0 50px 110px #000b,0 0 70px #e3b86826,inset 0 1px #fff4,inset 0 0 60px #0006}
+.card-top,.card-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.card-chip{width:44px;height:33px;border-radius:7px;font-size:0;background:linear-gradient(135deg,var(--brass2),var(--brass3)),repeating-linear-gradient(90deg,#0003 0 2px,transparent 2px 9px);background-blend-mode:multiply;box-shadow:inset 0 0 0 1px #0004}
+.card-brand{font:600 17px var(--serif);letter-spacing:.3px}.card-brand span{color:var(--brass);font-style:italic;margin-left:3px}
+.card-number{font:400 21px var(--serif);letter-spacing:.17em;margin-top:56px;position:relative;z-index:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #0008,0 -1px 0 #fff2}
+.card-bottom{margin-top:30px}
+.card-bottom small,.account-meta small{display:block;color:#b3cbc3;font-size:11px;margin-bottom:5px}
+.card-bottom strong{font:500 13px var(--sans);letter-spacing:.04em}
+.card-symbol{font-size:34px;color:var(--brass)}
+.float-tag{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;background:#0d2f2bdd;backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;box-shadow:0 18px 44px #0007;animation:bob 6s ease-in-out infinite}
+.tag-one{top:30px;right:0}.tag-two{bottom:28px;left:0;animation-delay:-3s}
+.tag-icon{height:34px;width:34px;border-radius:50%;background:#e3b8681f;color:var(--brass);display:grid;place-items:center}
+.float-tag small,.float-tag strong{display:block}.float-tag small{font-size:11px;color:var(--muted);margin-bottom:2px}.float-tag strong{font-size:13px}
+
+.feature-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:28px 0;margin-bottom:30px}
+.feature-strip div{display:flex;gap:14px;align-items:center;border-right:1px solid var(--line);padding-left:24px}
+.feature-strip div:first-child{padding-left:0}.feature-strip div:last-child{border:0}
+.feature-strip strong{font:600 17px var(--serif);color:var(--brass2)}.feature-strip span{font-size:13px;color:var(--muted)}
+.footer{height:72px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--faint);font-size:12px;position:relative;z-index:1}
+
+/* FLASH */
+.flash-stack{padding-top:18px}
+.flash{padding:13px 18px;border-radius:12px;font-size:14px;margin-bottom:8px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--brass);animation:drop .5s var(--ease) both}
+.flash.success{border-left-color:var(--green);color:#b9f3d8}.flash.error{border-left-color:var(--red);color:#ffc2b8}
+
+/* AUTH & FORMS */
+.auth-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:100px;align-items:center;padding:70px 0 90px;min-height:680px}
+.auth-aside h1{font-size:clamp(44px,5.4vw,72px)}
+.aside-note{color:var(--brass);font:italic 400 16px var(--serif);margin-top:34px}
+.form-card{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:40px;box-shadow:0 30px 80px #0005,inset 0 1px #ffffff0d;transition:border-color .3s,box-shadow .3s}
+.form-card::before{content:"";position:absolute;inset:0 40px auto;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.7}
+.form-card:focus-within{border-color:#e3b86844;box-shadow:0 30px 80px #0005,0 0 60px #e3b8680f}
+.form-heading h2,.form-card h2{font-size:34px;margin-bottom:8px;letter-spacing:-.02em}
+.form-heading p,.form-card>p{font-size:14px;color:var(--muted);margin-bottom:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.form-grid.single{grid-template-columns:1fr}
+.form-grid label{font:600 13px var(--sans);color:#cfe0da;display:flex;flex-direction:column;gap:9px}
+.form-grid input,.action-form input{width:100%;border:1px solid #2f5a52;background:#04161399;color:var(--text);border-radius:12px;padding:15px 16px;font:400 15px var(--sans);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.form-grid input:hover{border-color:#4a7c71}
+.form-grid input:focus,.action-form input:focus{border-color:var(--brass);background:#041613;box-shadow:0 0 0 4px #e3b86820}
+.form-grid input::placeholder{color:#58766d}
+.form-grid input:user-invalid{border-color:var(--red);box-shadow:0 0 0 4px #ff90801a}
+.full{grid-column:1/-1}
+.form-divider{font:italic 400 17px var(--serif);color:var(--brass2);border-bottom:1px solid var(--line);padding:10px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.form-divider span{color:var(--faint);font:400 12px var(--sans);font-style:normal}
+.form-foot{font-size:13px;color:var(--muted);text-align:center;margin:26px 0 0!important}
+.form-foot a,.section-heading>a{color:var(--brass);text-decoration:none;border-bottom:1px solid #e3b86855}
+.form-foot a:hover,.section-heading>a:hover{color:var(--brass2);border-color:var(--brass2)}
+.login-layout{grid-template-columns:1fr 1fr;max-width:1020px;margin:auto}
+.center-layout{min-height:650px;display:grid;place-items:center;padding:56px 0}
+.atm-card,.transfer-card{width:min(500px,100%);text-align:center}
+.atm-icon{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;color:var(--brass);font-size:26px;background:radial-gradient(circle,#e3b86826,#e3b86808);border:1px solid #e3b86855;box-shadow:0 0 0 8px #e3b8680a}
+.atm-card .form-grid,.transfer-card .form-grid{text-align:left;margin-top:28px}
+.pin-input{text-align:center;letter-spacing:.9em;padding-left:calc(16px + .9em)!important;font:500 24px var(--serif)!important}
+
+/* DASHBOARD */
+.dashboard-head{display:flex;align-items:end;justify-content:space-between;padding:60px 0 34px}
+.dashboard-head h1{font-size:clamp(38px,4.6vw,58px);margin-bottom:10px}
+.dashboard-head p{color:var(--muted);font-size:15px;margin:0}
+.dashboard-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.balance-card,.quick-card{border:1px solid var(--line);border-radius:22px;padding:32px;position:relative;overflow:hidden}
+.balance-card{background:repeating-radial-gradient(circle at 100% 100%,transparent 0 9px,#e3b8680d 9px 10px),linear-gradient(135deg,#17594f,#0b2f2a 70%);border-color:#e3b86844;box-shadow:0 30px 70px #0005,inset 0 1px #ffffff14;transition:transform .5s var(--ease)}
+.balance-card:hover{transform:translateY(-4px)}
+.balance-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:#e3b86833;filter:blur(60px);right:-70px;bottom:-150px}
+.balance-top{display:flex;justify-content:space-between;font-size:13px;color:#b3cbc3;position:relative;z-index:1}
+.status-dot{color:var(--green)}
+.balance-amount{font:300 clamp(40px,5.4vw,68px)/1 var(--serif);letter-spacing:-.03em;margin:34px 0 44px;position:relative;z-index:1;font-variant-numeric:tabular-nums;color:var(--brass2)}
+.account-meta{display:flex;gap:60px;position:relative;z-index:1;flex-wrap:wrap}.account-meta strong{font:500 14px var(--sans)}
+.quick-card{background:var(--panel)}
+.card-title{font:400 22px var(--serif);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}.card-title span{color:var(--brass);font-size:14px;font-family:var(--sans)}
+.action-list{display:grid;gap:12px}
+.action-form{display:flex;gap:10px;flex-wrap:wrap}.action-form input{min-width:0;flex:1;padding:12px 14px;font-size:14px}
+.action-button{background:#e3b8681a;color:var(--brass2);border:1px solid #e3b86855;border-radius:999px;padding:12px 20px;font:600 13px var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s,border-color .2s}
+.action-button:hover{background:#e3b86833;border-color:var(--brass)}.action-button:active{transform:scale(.97)}
+.transfer-action{text-align:center}
+.section-block{padding:44px 0 60px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}
+.section-heading h2{font-size:30px;margin:0;letter-spacing:-.02em}.section-heading .eyebrow{margin-bottom:10px}.section-heading>a{font-size:13px}
+
+/* TRANSACTIONS — ledger lines */
+.transaction-list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#0a2723,#08201d)}
+.transaction-row{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px dashed var(--line);transition:background .2s,padding-left .3s var(--ease)}
+.transaction-row:last-child{border:0}.transaction-row:hover{background:#e3b8680b;padding-left:30px}
+.tx-icon{width:40px;height:40px;border-radius:50%;background:#e3b86817;color:var(--brass);display:grid;place-items:center;font-size:17px;border:1px solid #e3b86830}
+.tx-info{flex:1;min-width:0}.tx-info strong,.tx-info small{display:block}
+.tx-info strong{font:600 15px var(--sans);margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx-info small{font-size:12px;color:var(--muted)}
+.tx-amount{font:500 18px var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}.tx-amount.positive{color:var(--green)}.tx-amount.negative{color:var(--red)}
+.empty-state{padding:48px 30px;text-align:center;color:var(--muted);font:italic 400 16px var(--serif)}
+.full-list{margin:18px 0 64px}.full-list .transaction-row{padding:22px 26px}.full-list .tx-info small{font-size:13px}
+
+/* OWNER ADMIN */
+.admin-head{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:58px 0 32px}
+.admin-head h1{font-size:clamp(38px,5vw,62px);margin-bottom:10px}.admin-head p{font-size:15px;color:var(--muted);margin:0}
+.admin-owner-tag{font:600 12px var(--sans);color:var(--green);border:1px solid #7fe3b544;background:#7fe3b50c;border-radius:999px;padding:11px 18px;white-space:nowrap}.admin-owner-tag .status-dot{margin-right:8px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.admin-stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0;transition:transform .35s var(--ease),border-color .3s}
+.admin-stat:hover{transform:translateY(-3px);border-color:#e3b86855}
+.admin-stat small,.admin-stat span{display:block;color:var(--muted);font-size:12px}
+.admin-stat strong{display:block;font:300 clamp(26px,2.8vw,38px) var(--serif);margin:16px 0 8px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.admin-total-card{position:relative;overflow:hidden;margin-top:16px;padding:32px 36px;border:1px solid #e3b86844;border-radius:22px;background:repeating-radial-gradient(circle at 100% 0,transparent 0 9px,#e3b8680d 9px 10px),linear-gradient(110deg,#17594f,#0b2f2a);display:flex;justify-content:space-between;align-items:center;gap:24px}
+.admin-total-card h2{font:300 clamp(32px,4vw,48px) var(--serif);margin:0 0 10px;color:var(--brass2);letter-spacing:-.02em}
+.admin-total-card p{color:#b3cbc3;font-size:14px;margin:0;max-width:62ch;line-height:1.65}
+.admin-total-mark{font:300 48px var(--serif);color:#e3b86866;border:1px solid #e3b86844;border-radius:50%;width:84px;height:84px;display:grid;place-items:center}
+.admin-section{padding-bottom:20px}.admin-count{color:var(--muted);font-size:13px}
+.admin-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#08201d}
+.admin-table{width:100%;border-collapse:collapse;min-width:880px;text-align:left}
+.admin-table th{font:600 12px var(--sans);color:var(--brass);background:var(--panel2);padding:17px 16px;position:sticky;top:0}
+.admin-table td{font-size:13px;color:#dbe8e3;padding:16px;border-top:1px dashed var(--line);vertical-align:middle}
+.admin-table tbody tr{transition:background .15s}.admin-table tbody tr:hover{background:#e3b86809}
+.admin-table td:first-child strong,.admin-table td:first-child small{display:block}.admin-table td:first-child small{color:var(--muted);font-size:11px;margin-top:4px}
+.admin-table .mono{font:500 13px ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.admin-status{display:inline-flex;align-items:center;gap:7px;font:600 11px var(--sans);padding:6px 12px;border-radius:999px}
+.admin-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.admin-status.active{color:var(--green);background:#7fe3b51a}.admin-status.suspended{color:var(--red);background:#ff90801a}
+.admin-action{border:1px solid #ff908066;color:var(--red);background:#ff90800f;border-radius:999px;padding:8px 15px;font:600 12px var(--sans);cursor:pointer;transition:background .2s,box-shadow .2s,transform .15s}
+.admin-action:hover{background:#ff908026;box-shadow:0 0 20px #ff90801f}.admin-action:active{transform:scale(.96)}
+.admin-action.restore{border-color:#7fe3b566;color:var(--green);background:#7fe3b50f}.admin-action.restore:hover{background:#7fe3b526;box-shadow:0 0 20px #7fe3b51f}
+.admin-disclaimer{font-size:12px;line-height:1.7;color:var(--muted);border:1px dashed var(--line2);border-radius:14px;padding:15px 18px;margin:14px 0 38px}
+.admin-login-card{max-width:500px}.admin-login-card .btn{width:100%;margin-top:6px}
+
+/* MOTION */
+@keyframes cardIn{from{opacity:0;transform:translateY(60px) rotate(8deg) scale(.92)}to{opacity:1;transform:rotate(-6deg)}}
+@keyframes float{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
+@keyframes sheen{0%,55%{background-position:140% 0}100%{background-position:-40% 0}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes ping{0%{box-shadow:0 0 0 0 #7fe3b588}70%,100%{box-shadow:0 0 0 10px #7fe3b500}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.hero-copy,.hero>div:first-child{animation:drop .9s var(--ease) both}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:50px}.hero-visual{height:360px}
+ .auth-layout{grid-template-columns:1fr;gap:34px;padding-top:44px}.login-layout{grid-template-columns:1fr}
+ .dashboard-grid{grid-template-columns:1fr}
+ .feature-strip{grid-template-columns:1fr 1fr;gap:22px}.feature-strip div:nth-child(2){border:0}.feature-strip div:nth-child(3){padding-left:0}
+ .admin-stats{grid-template-columns:repeat(2,1fr)}.admin-head{align-items:start;flex-direction:column}}
+@media(max-width:560px){
+ .container{width:calc(100% - 32px)}.nav{height:68px}.nav-links{gap:14px}.nav-links a,.nav-logout{font-size:13px}.nav-cta{padding:8px 14px!important}
+ .hero{min-height:auto}.hero-visual{height:300px}.bank-card{height:210px;padding:22px}.card-number{margin-top:36px;font-size:16px}.card-bottom{margin-top:20px}
+ .float-tag{padding:9px 11px}.tag-one{right:-4px}.tag-two{left:-4px}
+ .hero-actions{flex-direction:column}.hero-actions .btn{width:100%}
+ .feature-strip{gap:18px}.feature-strip div{padding-left:0;border:0}
+ .form-card{padding:26px 20px}.form-grid{grid-template-columns:1fr}.form-grid input,.action-form input{font-size:16px}
+ .dashboard-head{align-items:start;gap:14px;flex-direction:column}.account-meta{gap:26px}
+ .balance-card,.quick-card{padding:24px}
+ .transaction-row{padding:14px 14px;gap:11px}.tx-info small{overflow-wrap:anywhere}.tx-amount{font-size:15px}
+ .admin-stats{gap:9px}.admin-stat{padding:16px}.admin-total-card{padding:22px}.admin-total-mark,.admin-count{display:none}
+ .footer{font-size:11px}.footer span:last-child{text-align:right}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.bank-card{transform:rotate(-6deg)}}
+@media(prefers-contrast:more){:root{--line:rgba(244,238,225,.35);--muted:#c2d4ce}}
+@media print{body{background:#fff;color:#000}.nav,.footer,.ambient,.hero-visual,.action-list,.btn{display:none!important}.transaction-list,.admin-table-wrap{background:#fff;border-color:#aaa}.tx-info *,.tx-amount{color:#000!important}}
+
+/* =========================================================
+   MOTION UPGRADE — refined page entrances, staggered reveals,
+   responsive hover depth, and subtle ambient movement.
+   Append-only enhancement: preserves the existing VAULT theme.
+   ========================================================= */
+
+/* Ambient background lights drift very slowly */
+.ambient-one { animation: ambientDriftOne 18s ease-in-out infinite alternate; }
+.ambient-two { animation: ambientDriftTwo 22s ease-in-out infinite alternate; }
+
+/* Navigation enters softly; brand mark catches a little light */
+.nav { animation: navEnter .75s var(--ease) both; }
+.brand-mark { animation: markReveal .9s var(--ease) .15s both, markGlow 5s ease-in-out 1.2s infinite; }
+.nav-links > * { animation: navItemEnter .65s var(--ease) both; }
+.nav-links > *:nth-child(1) { animation-delay: .12s; }
+.nav-links > *:nth-child(2) { animation-delay: .2s; }
+.nav-links > *:nth-child(3) { animation-delay: .28s; }
+.nav-links > *:nth-child(4) { animation-delay: .36s; }
+
+/* Landing page and inner-page content */
+.hero-copy { animation: contentRise .95s var(--ease) .08s both; }
+.hero-visual { animation: visualReveal 1.1s var(--ease) .18s both; }
+.feature-strip > div { animation: contentRise .7s var(--ease) both; }
+.feature-strip > div:nth-child(1) { animation-delay: .18s; }
+.feature-strip > div:nth-child(2) { animation-delay: .27s; }
+.feature-strip > div:nth-child(3) { animation-delay: .36s; }
+.feature-strip > div:nth-child(4) { animation-delay: .45s; }
+
+/* Auth cards and forms */
+.auth-aside { animation: contentRise .8s var(--ease) .08s both; }
+.form-card { animation: formReveal .85s var(--ease) .12s both; }
+.form-grid label { animation: labelReveal .55s var(--ease) both; }
+.form-grid label:nth-child(2) { animation-delay: .05s; }
+.form-grid label:nth-child(3) { animation-delay: .1s; }
+.form-grid label:nth-child(4) { animation-delay: .15s; }
+
+/* Customer dashboard */
+.dashboard-head { animation: contentRise .7s var(--ease) both; }
+.balance-card { animation: cardReveal .9s var(--ease) .12s both; }
+.quick-card { animation: cardReveal .9s var(--ease) .22s both; }
+.balance-glow { animation: glowBreathe 7s ease-in-out infinite alternate; }
+.action-list > * { animation: contentRise .55s var(--ease) both; }
+.action-list > *:nth-child(2) { animation-delay: .07s; }
+.action-list > *:nth-child(3) { animation-delay: .14s; }
+.action-list > *:nth-child(4) { animation-delay: .21s; }
+
+/* Owner administration: stagger the statistic cards and tables */
+.admin-head { animation: contentRise .75s var(--ease) both; }
+.admin-owner-tag { animation: ownerPulse 4s ease-in-out 1s infinite; }
+.admin-stat { animation: statReveal .7s var(--ease) both; }
+.admin-stat:nth-child(1) { animation-delay: .08s; }
+.admin-stat:nth-child(2) { animation-delay: .16s; }
+.admin-stat:nth-child(3) { animation-delay: .24s; }
+.admin-stat:nth-child(4) { animation-delay: .32s; }
+.admin-total-card { animation: totalReveal .9s var(--ease) .35s both; }
+.admin-total-mark { animation: markTurn 1.2s var(--ease) .65s both; }
+.admin-table-wrap { animation: contentRise .8s var(--ease) .2s both; }
+.admin-table tbody tr { animation: rowReveal .5s var(--ease) both; }
+.admin-table tbody tr:nth-child(1) { animation-delay: .04s; }
+.admin-table tbody tr:nth-child(2) { animation-delay: .08s; }
+.admin-table tbody tr:nth-child(3) { animation-delay: .12s; }
+.admin-table tbody tr:nth-child(4) { animation-delay: .16s; }
+.admin-table tbody tr:nth-child(5) { animation-delay: .2s; }
+.admin-table tbody tr:nth-child(6) { animation-delay: .24s; }
+.admin-table tbody tr:nth-child(7) { animation-delay: .28s; }
+.admin-table tbody tr:nth-child(8) { animation-delay: .32s; }
+
+/* Transaction ledger rows arrive in a gentle sequence */
+.transaction-list { animation: contentRise .75s var(--ease) both; }
+.transaction-row { animation: rowReveal .55s var(--ease) both; }
+.transaction-row:nth-child(1) { animation-delay: .04s; }
+.transaction-row:nth-child(2) { animation-delay: .09s; }
+.transaction-row:nth-child(3) { animation-delay: .14s; }
+.transaction-row:nth-child(4) { animation-delay: .19s; }
+.transaction-row:nth-child(5) { animation-delay: .24s; }
+.transaction-row:nth-child(6) { animation-delay: .29s; }
+
+/* More tactile controls without changing the palette */
+.btn, .action-button, .admin-action { will-change: transform; }
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, #ffffff70 48%, transparent 68%);
+  transform: translateX(-140%);
+  transition: transform .8s var(--ease);
+}
+.btn-primary:hover::after { transform: translateX(140%); }
+.action-button:hover, .admin-action:hover { transform: translateY(-2px); }
+.form-grid input, .action-form input { transition: border-color .25s, box-shadow .25s, background .25s, transform .25s; }
+.form-grid input:focus, .action-form input:focus { transform: translateY(-1px); }
+.admin-stat:hover { box-shadow: 0 16px 38px #0004, 0 0 24px #e3b8680b; }
+.admin-table tbody tr:hover { transform: translateX(3px); }
+.admin-table tbody tr { transition: background .2s, transform .25s var(--ease); }
+
+/* New motion curves */
+@keyframes navEnter {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes navItemEnter {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes markReveal {
+  from { opacity: 0; transform: scale(.65) rotate(-35deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes markGlow {
+  0%, 100% { box-shadow: 0 0 0 3px #e3b86822, 0 6px 20px #e3b86833; }
+  50% { box-shadow: 0 0 0 6px #e3b86812, 0 8px 28px #e3b86855; }
+}
+@keyframes contentRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes visualReveal {
+  from { opacity: 0; transform: translateX(28px) scale(.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes formReveal {
+  from { opacity: 0; transform: translateY(24px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes labelReveal {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(24px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes statReveal {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes totalReveal {
+  from { opacity: 0; transform: translateY(18px); clip-path: inset(0 0 100% 0 round 22px); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0 round 22px); }
+}
+@keyframes markTurn {
+  from { opacity: 0; transform: rotate(-35deg) scale(.75); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes rowReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glowBreathe {
+  from { opacity: .45; transform: scale(.88); }
+  to { opacity: .9; transform: scale(1.12); }
+}
+@keyframes ownerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 #7fe3b500; }
+  50% { box-shadow: 0 0 0 5px #7fe3b510; }
+}
+@keyframes ambientDriftOne {
+  from { transform: translate3d(0, 0, 0) scale(.9); }
+  to { transform: translate3d(90px, 35px, 0) scale(1.12); }
+}
+@keyframes ambientDriftTwo {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-75px, -45px, 0) scale(.88); }
+}
+
+/* Respect accessibility settings and avoid entrance motion on reduced-motion devices */
+@media (prefers-reduced-motion: reduce) {
+  .nav, .brand-mark, .nav-links > *, .hero-copy, .hero-visual,
+  .feature-strip > div, .auth-aside, .form-card, .form-grid label,
+  .dashboard-head, .balance-card, .quick-card, .action-list > *,
+  .admin-head, .admin-owner-tag, .admin-stat, .admin-total-card,
+  .admin-total-mark, .admin-table-wrap, .admin-table tbody tr,
+  .transaction-list, .transaction-row, .ambient-one, .ambient-two {
+    animation: none !important;
+  }
+  .btn-primary::after { display: none; }
+}
+/* =====================================================================
+   MOTION PRO — append to the very END of your stylesheet.
+   Pure CSS: scroll-driven reveals, cross-page view transitions,
+   rotating light-beam borders, parallax, ambient dust, orbiting lights.
+   Unsupported browsers simply skip the fancy parts.
+   ===================================================================== */
+
+@property --angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* FIX: finished entrance animations were freezing `transform`, which
+   blocked every hover lift. Release them after they play. */
+.balance-card,.quick-card,.admin-stat,.admin-total-card,.form-card,.transaction-row,
+.admin-table tbody tr,.action-list>*,.nav-links>*,.feature-strip>div,.dashboard-head,.admin-head{animation-fill-mode:backwards}
+
+/* ---------- 1. Cross-page view transitions (silky navigation) ---------- */
+@view-transition{navigation:auto}
+.nav{view-transition-name:site-nav}
+::view-transition-old(root){animation:vtOut .45s var(--ease) both}
+::view-transition-new(root){animation:vtIn .8s var(--ease) both}
+@keyframes vtOut{to{opacity:0;transform:scale(.985) translateY(-8px);filter:blur(8px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(24px) scale(1.01);filter:blur(10px)}}
+
+/* ---------- 2. Cinematic headline entrance + living gold text ---------- */
+.hero h1,.auth-aside h1,.dashboard-head h1,.admin-head h1{animation:headIn 1.5s var(--ease) .12s both}
+@keyframes headIn{from{opacity:0;filter:blur(24px);letter-spacing:.14em;transform:translateY(34px) scale(1.05)}}
+.hero-sub,.auth-aside p,.dashboard-head p,.admin-head p{animation:softIn 1.1s var(--ease) .55s both}
+.hero-actions .btn{animation:softIn .9s var(--ease) both}
+.hero-actions .btn:nth-child(1){animation-delay:.75s}.hero-actions .btn:nth-child(2){animation-delay:.9s}
+.trust-line{animation:softIn 1s var(--ease) 1.05s both}
+@keyframes softIn{from{opacity:0;filter:blur(10px);transform:translateY(18px)}}
+.eyebrow::before{transform-origin:left;animation:lineDraw 1s var(--ease) .3s both}
+@keyframes lineDraw{from{transform:scaleX(0)}}
+h1 span,.balance-amount,.admin-total-card h2{
+  background:linear-gradient(100deg,var(--brass3) 15%,#fff3d2 38%,var(--brass2) 50%,var(--brass3) 85%);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:goldSweep 6s ease-in-out infinite}
+@keyframes goldSweep{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+
+/* ---------- 3. Rotating light-beam borders ---------- */
+.bank-card::before,.balance-card::after,.admin-total-card::after,.form-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--angle),transparent 0 62%,var(--brass3) 74%,#fff3d2 86%,var(--brass2) 92%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:beam 7s linear infinite}
+.admin-total-card::after{animation-duration:9s}
+.form-card::after{opacity:0;transition:opacity .5s;animation-duration:4s}
+.form-card:focus-within::after{opacity:1}
+@keyframes beam{to{--angle:360deg}}
+
+/* ---------- 4. Hero card: depth, hover tilt, orbiting lights ---------- */
+.bank-card{transition:box-shadow .5s,scale .8s var(--ease),rotate .8s var(--ease)}
+.hero-visual:hover .bank-card{scale:1.045;rotate:4deg}
+.orbit::after{content:"";position:absolute;top:0;left:0;width:9px;height:9px;border-radius:50%;
+  background:var(--brass2);box-shadow:0 0 16px 4px #e3b868bb,0 0 40px 8px #e3b86855;
+  offset-path:ellipse(50% 50% at 50% 50%);offset-rotate:0deg;animation:orbitDot 9s linear infinite}
+.orbit-b::after{animation-duration:13s;animation-direction:reverse;background:var(--green);box-shadow:0 0 16px 4px #7fe3b5aa,0 0 40px 8px #7fe3b544}
+@keyframes orbitDot{from{offset-distance:0%}to{offset-distance:100%}}
+.float-tag{transition:scale .4s var(--ease),border-color .3s}
+.float-tag:hover{scale:1.07;border-color:var(--brass)}
+.tag-icon{animation:iconGlow 3.4s ease-in-out infinite}
+@keyframes iconGlow{0%,100%{box-shadow:0 0 0 0 #e3b86800}50%{box-shadow:0 0 0 7px #e3b86818}}
+
+/* ---------- 5. Ambient gold dust (always-on, fixed) ---------- */
+html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+   radial-gradient(1.6px 1.6px at 30px 40px,#f6dba6cc,transparent),
+   radial-gradient(1px 1px at 110px 150px,#f6dba699,transparent),
+   radial-gradient(2.2px 2.2px at 190px 90px,#e3b86877,transparent),
+   radial-gradient(1.2px 1.2px at 70px 210px,#7fe3b566,transparent);
+  background-size:230px 270px,330px 360px,430px 450px,520px 540px;
+  animation:dust 70s linear infinite;
+  -webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
+@keyframes dust{to{background-position:0 -270px,0 -360px,0 -450px,0 -540px}}
+
+/* ---------- 6. Brand, buttons, icons, status ---------- */
+.brand-mark{transition:rotate .9s var(--ease),scale .5s var(--ease)}
+.brand:hover .brand-mark{rotate:360deg;scale:1.1}
+.nav-cta{animation:ctaBreath 4s ease-in-out 2s infinite}
+@keyframes ctaBreath{0%,100%{box-shadow:0 0 0 0 #e3b86800}50%{box-shadow:0 0 22px 2px #e3b86822}}
+.atm-icon{position:relative}
+.atm-icon::before,.atm-icon::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--brass);animation:ripple 3.2s ease-out infinite;pointer-events:none}
+.atm-icon::after{animation-delay:1.6s}
+@keyframes ripple{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(2.3)}}
+.admin-status.active::before{animation:dotPing 2s ease-out infinite}
+@keyframes dotPing{0%{box-shadow:0 0 0 0 currentColor}70%,100%{box-shadow:0 0 0 7px transparent}}
+.admin-total-mark{position:relative}
+.admin-total-mark::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed #e3b86866;animation:spin 20s linear infinite}
+.tx-icon{transition:scale .4s var(--ease),box-shadow .4s,background .3s}
+.transaction-row:hover .tx-icon{scale:1.14;background:#e3b86830;box-shadow:0 0 0 6px #e3b8680f,0 0 24px #e3b86844}
+.transaction-row{position:relative;overflow:hidden}
+.transaction-row::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#f6dba614 50%,transparent 70%);transform:translateX(-110%);transition:transform 1s var(--ease)}
+.transaction-row:hover::after{transform:translateX(110%)}
+.admin-stat:hover{box-shadow:0 22px 50px #0006,0 0 30px #e3b86814;translate:0 -4px}
+.balance-card:hover{box-shadow:0 40px 90px #0007,0 0 60px #e3b86822,inset 0 1px #ffffff14}
+
+/* ---------- 7. Flash messages: auto-dismiss with countdown ---------- */
+.flash{position:relative;overflow:hidden;max-height:140px}
+.flash.success{animation:drop .5s var(--ease) both,flashOut .8s var(--ease) 6s forwards}
+.flash.success::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;opacity:.55;transform-origin:left;animation:countdown 6s linear forwards}
+@keyframes countdown{to{transform:scaleX(0)}}
+@keyframes flashOut{to{opacity:0;transform:translateX(40px);max-height:0;padding-block:0;margin-bottom:0;border-width:0}}
+
+/* ---------- 8. Scroll-driven magic (Chrome/Edge/Safari 26+) ---------- */
+@supports (animation-timeline:view()){
+  /* Gold progress bar across the top */
+  body::after{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;
+    background:linear-gradient(90deg,var(--brass3),var(--brass2),var(--green));transform-origin:0 50%;transform:scaleX(0);
+    animation:progress linear both;animation-timeline:scroll(root)}
+  @keyframes progress{to{transform:scaleX(1)}}
+
+  /* Elements arrive as you scroll, blurred and rising */
+  .feature-strip>div,.transaction-row,.admin-stat,.admin-table tbody tr,.section-heading,.admin-total-card,.admin-disclaimer{
+    animation:scrollReveal linear both!important;animation-timeline:view()!important;
+    animation-range:entry 0% cover 30%!important;animation-delay:0s!important}
+  @keyframes scrollReveal{from{opacity:0;transform:translateY(70px) scale(.95);filter:blur(8px)}}
+
+  /* Hero drifts at a different speed than the page (parallax) */
+  .hero-visual{animation:visualReveal 1.1s var(--ease) .18s both,heroDrift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px}
+  .hero-copy{animation:contentRise .95s var(--ease) .08s both,copyDrift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px}
+  .orbit-a{animation:spin 60s linear infinite,orbitDrift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 700px}
+  @keyframes heroDrift{to{translate:0 -90px}}
+  @keyframes copyDrift{to{translate:0 50px}}
+  @keyframes orbitDrift{to{scale:1.35}}
+
+  /* Footer & feature icons wake up as they enter */
+  .footer{animation:scrollReveal linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}
+
+/* ---------- 9. Reduced motion: switch it ALL off ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+  html::before,body::after{display:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .flash.success{animation:none!important}
+}

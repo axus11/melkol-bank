@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> DIGITAL BANKING, REIMAGINED</div>
+    <h1>Your money.<br><span>Your world.</span></h1>
+    <p class="hero-sub">A smarter way to experience everyday banking. Manage your account, move funds between members, and stay in control from one secure dashboard.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('register') }}">Open your account <span>↗</span></a><a class="btn btn-ghost" href="{{ url_for('login') }}">Sign in</a></div>
+    <div class="trust-line"><span>✦</span> Built for learning. Designed for modern banking.</div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="bank-card">
+      <div class="card-top"><span class="card-chip">▦</span><span class="card-brand">BIRUK<span>BANK</span></span></div>
+      <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div>
+      <div class="card-bottom"><div><small>ACCOUNT HOLDER</small><strong>YOUR NAME HERE</strong></div><div class="card-symbol">◉</div></div>
+    </div>
+    <div class="float-tag tag-one"><span class="tag-icon">↗</span><div><small>Fast transfers</small><strong>Account to account</strong></div></div>
+    <div class="float-tag tag-two"><span class="tag-icon">⌁</span><div><small>Always in control</small><strong>Live balance view</strong></div></div>
+  </div>
+</section>
+<section class="feature-strip"><div><strong>01</strong><span>Open an account</span></div><div><strong>02</strong><span>Manage your balance</span></div><div><strong>03</strong><span>Transfer with ease</span></div><div><strong>04</strong><span>Track every transaction</span></div></section>
+{% endblock %}

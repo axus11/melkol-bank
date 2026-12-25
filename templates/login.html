@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-layout login-layout"><div class="auth-aside"><div class="eyebrow">WELCOME BACK</div><h1>Your banking,<br><span>at a glance.</span></h1><p>Sign in to access your account overview, transfers, and transaction activity.</p></div>
+<div class="form-card"><div class="form-heading"><div class="eyebrow">CUSTOMER ACCESS</div><h2>Sign in</h2><p>Use your registered email and password.</p></div>
+<form method="post" class="form-grid single"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="full">Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><label class="full">Password<input type="password" name="password" required autocomplete="current-password" placeholder="Your password"></label><button class="btn btn-primary full">Sign in securely <span>↗</span></button></form>
+<p class="form-foot">New to Melkol Bank? <a href="{{ url_for('register') }}">Open an account</a></p></div></section>
+{% endblock %}
